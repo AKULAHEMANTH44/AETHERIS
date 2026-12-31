@@ -1,0 +1,204 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Chakra Petch", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-void: #020204;
+  --bg-panel: #080a0f;
+  --bg-surface: #0c0f16;
+  --bg-elevated: #111620;
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --text-primary: #e2e8f0;
+  --text-secondary: #8a94a6;
+  --text-muted: #5a6475;
+
+  /* Configurable HUD accent (defaults to electric cyan) */
+  --hud-accent: #06b6d4;
+  --hud-accent-soft: rgba(6, 182, 212, 0.12);
+  --hud-accent-border: rgba(6, 182, 212, 0.38);
+  --hud-accent-glow: rgba(6, 182, 212, 0.22);
+
+  --accent-cyan: #06b6d4;
+  --accent-blue: #3b82f6;
+  --accent-violet: #8b5cf6;
+  --accent-emerald: #10b981;
+  --accent-amber: #f59e0b;
+  --accent-orange: #fb923c;
+  --accent-rose: #ef4444;
+}
+
+[data-accent="emerald"] {
+  --hud-accent: #10b981;
+  --hud-accent-soft: rgba(16, 185, 129, 0.12);
+  --hud-accent-border: rgba(16, 185, 129, 0.38);
+  --hud-accent-glow: rgba(16, 185, 129, 0.22);
+}
+
+[data-accent="violet"] {
+  --hud-accent: #a855f7;
+  --hud-accent-soft: rgba(168, 85, 247, 0.12);
+  --hud-accent-border: rgba(168, 85, 247, 0.38);
+  --hud-accent-glow: rgba(168, 85, 247, 0.22);
+}
+
+[data-accent="amber"] {
+  --hud-accent: #f59e0b;
+  --hud-accent-soft: rgba(245, 158, 11, 0.12);
+  --hud-accent-border: rgba(245, 158, 11, 0.38);
+  --hud-accent-glow: rgba(245, 158, 11, 0.22);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.cmd-panel {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-hairline);
+}
+
+.cmd-surface {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+}
+
+.cmd-accent-text {
+  color: var(--hud-accent);
+}
+
+.cmd-accent-border {
+  border-color: var(--hud-accent-border);
+}
+
+.cmd-accent-bg {
+  background-color: var(--hud-accent-soft);
+}
+
+/* Focus rings for accessibility */
+:focus-visible {
+  outline: 1px solid var(--hud-accent);
+  outline-offset: 2px;
+}
+
+/* Minimal dark console scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #020204;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--hud-accent-border);
+}
+
+/* Subtle scanline grid overlay (low opacity, non-blocking) */
+.cmd-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Keyframes strictly using compositor properties */
+@keyframes signal-dash {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-signal-dash {
+  animation: signal-dash 1.2s linear infinite;
+}
+
+@keyframes voice-wave {
+  0%, 100% {
+    transform: scaleY(0.32);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.animate-voice-wave {
+  transform-origin: bottom;
+  animation: voice-wave 0.72s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.86);
+  }
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 1.4s ease-in-out infinite;
+}
+
+@keyframes orbital-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-orbital-spin {
+  animation: orbital-spin 18s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-signal-dash,
+  .animate-voice-wave,
+  .animate-pulse-dot,
+  .animate-orbital-spin {
+    animation: none;
+  }
+}

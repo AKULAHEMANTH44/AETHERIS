@@ -1,0 +1,6 @@
+{
+  "name": "Aetheris",
+  "description": "A local-first, zero-API-key multi-agent intelligence ecosystem with a 3D holographic core, eight specialized deterministic agents, collaborative orchestration, and persistent IndexedDB memory.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
